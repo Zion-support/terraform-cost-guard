@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revise los cambios de coste en Terraform | Zion Tech Group</title>
+<meta name="description" content="Compare el antes y el después para separar un cambio de cantidad de un cambio de precio o de otros supuestos. Esta guía es de solo lectura: no calcula costes ni aprueba cambios.">
+<link rel="canonical" href="https://ziontechgroup.com/terraform-cost-guard/cost-review-es.html">
+<link rel="alternate" hreflang="en" href="https://ziontechgroup.com/terraform-cost-guard/cost-review.html">
+<link rel="alternate" hreflang="pt-BR" href="https://ziontechgroup.com/terraform-cost-guard/cost-review-pt-br.html">
+<link rel="alternate" hreflang="es" href="https://ziontechgroup.com/terraform-cost-guard/cost-review-es.html">
+<link rel="alternate" hreflang="fr" href="https://ziontechgroup.com/terraform-cost-guard/cost-review-fr.html">
+<link rel="alternate" hreflang="de" href="https://ziontechgroup.com/terraform-cost-guard/cost-review-de.html">
+<link rel="alternate" hreflang="x-default" href="https://ziontechgroup.com/terraform-cost-guard/cost-review.html">
+<style>body{margin:0;background:#0b1020;color:#e8ecf8;font:1rem/1.6 system-ui,sans-serif;overflow-wrap:anywhere}header,main,footer{width:min(48rem,calc(100% - 2rem));margin:1.25rem auto}a{color:#a8bfff}a:focus-visible,[tabindex]:focus-visible{outline:3px solid #ffe186;outline-offset:3px}section{padding:1rem;margin-block:1rem;background:#131b30;border:1px solid #58668c;border-radius:.75rem}h1,h2{line-height:1.2}table{width:100%;table-layout:fixed;border-collapse:collapse}caption{text-align:left;font-weight:700;margin-block:.4rem}th,td{padding:.38rem;border:1px solid #647096;text-align:left;vertical-align:top}nav ul{display:flex;flex-wrap:wrap;gap:.45rem 1rem;padding:0;list-style:none}nav a{display:inline-block;padding:.25rem 0}nav a[aria-current]{font-weight:700}footer{border-top:1px solid #58668c;padding-top:1rem}</style>
+</head><body>
+<header><a href="#main">Ir a la guía</a></header>
+<main id="main" tabindex="-1"><h1>Revise los cambios de coste en Terraform</h1><p>Compare el antes y el después para separar un cambio de cantidad de un cambio de precio o de otros supuestos. Esta guía es de solo lectura: no calcula costes ni aprueba cambios.</p>
+<section aria-labelledby="cost-example"><h2 id="cost-example" tabindex="-1">Ejemplo ficticio de coste mensual</h2><p>Ambos planes suponen 25 USD por unidad al mes, la misma región y el mismo uso, sin descuentos ni impuestos. Solo cambia la cantidad.</p>
+<table><caption>Comparación de costes mensuales (USD)</caption><thead><tr><th scope="col">Escenario</th><th scope="col">Unidades</th><th scope="col">USD por unidad al mes</th><th scope="col">USD al mes</th></tr></thead><tbody>
+<tr><th scope="row">Antes</th><td>4</td><td>25</td><td>100</td></tr>
+<tr><th scope="row">Después</th><td>5</td><td>25</td><td>125</td></tr>
+</tbody></table><p>Diferencia: una unidad más añade 25 USD al mes (125 USD − 100 USD). Esto no es una cotización ni una autorización de gasto.</p></section>
+<section aria-labelledby="review"><h2 id="review">Antes de revisar un cambio real</h2><ul><li>Confirme la unidad de facturación, el periodo y la región en ambos planes.</li><li>Anote aparte los cargos únicos, los impuestos y los descuentos.</li><li>Registre los supuestos y quién los revisará. Una estimación no autoriza la aplicación de Terraform ni una compra.</li></ul></section>
+<h2 id="example-languages">Lea este ejemplo en otro idioma</h2><nav aria-labelledby="example-languages"><ul><li><a lang="en" hreflang="en" href="./cost-review.html#cost-example">English</a></li><li><a lang="pt-BR" hreflang="pt-BR" href="./cost-review-pt-br.html#cost-example">Português (Brasil)</a></li><li><a lang="es" hreflang="es" href="./cost-review-es.html#cost-example" aria-current="page">Español</a></li><li><a lang="fr" hreflang="fr" href="./cost-review-fr.html#cost-example">Français</a></li><li><a lang="de" hreflang="de" href="./cost-review-de.html#cost-example">Deutsch</a></li></ul></nav>
+</main><footer><p><a id="return-app" href="https://ziontechgroup.com/terraform-cost-guard/" hreflang="en">Volver a Terraform Cost Guard (en inglés)</a></p><p><a id="free-discovery" href="https://ziontechgroup.com/es/discovery/" hreflang="es">Discovery gratuito en línea</a></p></footer>
+</body></html>
