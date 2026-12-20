@@ -1,0 +1,65 @@
+const {chromium} = require('playwright');
+const assert = require('node:assert/strict');
+const fs = require('node:fs'), path = require('node:path');
+const translations = require('../scripts/cost-review-locales.json');
+const root = 'https://ziontechgroup.com/terraform-cost-guard/';
+const file = l => 'cost-review'+l[0]+'.html';
+const guide = l => root+file(l);
+const urls = Object.fromEntries([[root, 'index.html'], ...Object.values(translations).map(l => [guide(l), file(l)])]);
+const fixtures = Object.fromEntries(Object.entries(urls).map(([u,f])=>[u,fs.readFileSync(path.join(__dirname,'..',f),'utf8')]));
+(async()=>{
+ const browser=await chromium.launch();
+ try {
+  for (const width of [390,1366]) {
+   const page=await browser.newPage({viewport:{width,height:844}});
+   const bad=[];
+   await page.route('**/*', r=>{
+    const req = r.request(), u = req.url();
+    if(req.method()==='GET'&&Object.hasOwn(fixtures,u))
+     return r.fulfill({contentType:'text/html; charset=utf-8',body:fixtures[u]});
+    bad.push([req.method(),u]);
+    return r.abort();
+   });
+   await page.goto(root);
+   const cta=page.locator('a.cta');
+   assert.equal(await cta.getAttribute('href'),'https://ziontechgroup.com/discovery/');
+   await cta.press('Tab');
+   assert.equal(await page.locator(':focus').getAttribute('id'),'cost-review-guide');
+   await page.keyboard.press('Enter');
+   await page.waitForURL(guide(translations.en)+'#cost-example');
+   for (const [i,[lang, copy]] of Object.entries(translations).entries()) {
+    const expected=guide(copy)+'#cost-example';
+    await page.waitForURL(expected);
+    await page.waitForFunction(()=>document.activeElement?.id==='cost-example');
+    assert.equal(await page.locator('html').getAttribute('lang'),lang);
+    assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),guide(copy));
+    assert.equal(await page.locator('form, script, input, iframe, textarea').count(),0);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth===document.documentElement.clientWidth),true);
+    assert.deepEqual(await page.locator('tbody td').allTextContents(),['4','25','100','5','25','125']);
+    assert.equal(await page.locator('#cost-example').innerText(),copy[5]);
+    assert.equal(await page.locator('#free-discovery').getAttribute('href'),'https://ziontechgroup.com'+(lang==='pt-BR'?'':'/'+lang)+'/discovery/');
+    assert.equal(await page.locator('#free-discovery').getAttribute('hreflang'),lang);
+    assert.equal(await page.locator('#return-app').getAttribute('href'),root);
+    assert.equal(await page.locator('#return-app').getAttribute('hreflang'),'en');
+    const nav=page.getByRole('navigation',{name:copy[19]});
+    assert.equal(await nav.count(),1);
+    await page.keyboard.press('Tab');
+    assert.equal(await page.locator(':focus').getAttribute('hreflang'),'en');
+    for(const [key,l] of Object.entries(translations)){
+     assert.equal(await nav.locator('a[hreflang="'+key+'"]').evaluate(a=>a.href),guide(l)+'#cost-example');
+    }
+    const next=Object.entries(translations)[i+1];
+    if(next){
+     await nav.locator('a[hreflang="'+next[0]+'"]').press('Enter');
+    }else{
+     await page.locator('#return-app').press('Enter');
+     await page.waitForURL(root);
+     assert.equal(await page.locator('html').getAttribute('lang'),'en');
+    }
+    console.log(lang+' '+width+' px: static example, local links, keyboard focus and English app return contract');
+   }
+   assert.deepEqual(bad,[]);
+   await page.close();
+  }
+ } finally { await browser.close(); }
+})().catch(e=>{console.error(e);process.exitCode=1;});
