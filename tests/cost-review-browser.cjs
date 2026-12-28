@@ -25,6 +25,17 @@ for(const lang of Object.keys(translations)){
     return r.abort();
    });
    await page.goto(root);
+   // The root landing page must describe the actual read-only guide, not unimplemented automation.
+   assert.equal(await page.locator('h1 + p').innerText(),"Review fictional Terraform cost changes with a worked example and checklist before considering changes to real infrastructure. This is a read-only guide: it does not calculate live costs, monitor drift, post to pull requests, enforce policies or run Terraform.");
+   assert.equal(await page.locator('meta[name=description]').getAttribute('content'),"Read-only Terraform cost review guide with a fictional monthly cost comparison and manual checklist. No live calculation, drift monitoring, automated policy enforcement or Terraform execution.");
+   assert.equal(await page.locator('form,script,input,select,textarea,button,iframe').count(),0);
+   assert.equal(await page.locator('a#cost-review-guide').getAttribute('href'),'./cost-review.html#cost-example');
+   const readme=fs.readFileSync(path.join(__dirname,'..','README.md'),'utf8');
+   assert.match(readme,/read-only planning guide/);
+   assert.match(readme,/No calculator, Terraform plan parsing or execution/);
+   assert.doesNotMatch(readme,/Cost delta on every terraform plan|block applies over budget|Feeds savings evidence/);
+   for(const l of Object.values(translations)) assert.ok(readme.includes(guide(l)+'#cost-example'));
+   assert.ok(readme.includes(discovery('en')));
    const cta=page.locator('a.cta');
    assert.equal(await cta.getAttribute('href'),discovery('en'));
    assert.equal(await cta.getAttribute('lang'),'en');

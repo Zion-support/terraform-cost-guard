@@ -1,21 +1,21 @@
 # Terraform Cost Guard 💸
 
-**IaC plan cost estimation, drift-cost alerts and policy guardrails before every apply.**
+**A read-only planning guide for manually reviewing fictional Terraform cost changes.**
 
 Part of the **Zion App Network — Batch 64 (DevOps & Platform AI)** by [Zion Tech Group](https://ziontechgroup.com).
 
-## Features
-- Cost delta on every terraform plan, posted to the PR
-- Policy guardrails: block applies over budget thresholds
-- Drift-cost alerts when real spend diverges from code
-- Right-sizing hints that hand off to K8s Rightsizer AI
-- Feeds savings evidence into FinOps Spend Analyzer
+## What is available
+- A worked monthly cost comparison: 4 × USD 25 = USD 100 before, 5 × USD 25 = USD 125 after. Only quantity changes; this is not a quote or a live estimate.
+- A manual checklist for billing units, period, region, one-time charges, tax, discounts, assumptions and human review.
+- No calculator, Terraform plan parsing or execution, live drift monitoring, automated policy enforcement, pull request posting or rightsizing recommendations. No infrastructure or customer data is requested.
+- Related app links are separate resources for planning; no data or savings evidence is sent to them.
 
 ## Live & Links
 - App page: https://ziontechgroup.com/terraform-cost-guard/
 - App Network hub: https://github.com/Zion-support/zion-app-network
 - Batch 64 showcase: https://ziontechgroup.com/zion-app-network/app-network-batch64-sept27.html
 - Interlinks: [ZION_APP_NETWORK.md](ZION_APP_NETWORK.md)
-- Start with free online Discovery: https://ziontechgroup.com/discovery/
+- Read the worked guide: [English](https://ziontechgroup.com/terraform-cost-guard/cost-review.html#cost-example) · [Português (Brasil)](https://ziontechgroup.com/terraform-cost-guard/cost-review-pt-br.html#cost-example) · [Español](https://ziontechgroup.com/terraform-cost-guard/cost-review-es.html#cost-example) · [Français](https://ziontechgroup.com/terraform-cost-guard/cost-review-fr.html#cost-example) · [Deutsch](https://ziontechgroup.com/terraform-cost-guard/cost-review-de.html#cost-example)
+- Start with free online Discovery: https://ziontechgroup.com/en/discovery/#dq
 
 © 2026 Zion Tech Group
