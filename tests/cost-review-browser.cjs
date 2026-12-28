@@ -33,6 +33,32 @@ for(const lang of Object.keys(translations)){
    assert.equal(await page.locator('meta[name=description]').getAttribute('content'),"Read-only Terraform cost review guide with a fictional monthly cost comparison and manual checklist. No live calculation, drift monitoring, automated policy enforcement or Terraform execution.");
    assert.equal(await page.locator('form,script,input,select,textarea,button,iframe').count(),0);
    assert.equal(await page.locator('a#cost-review-guide').getAttribute('href'),'./cost-review.html#cost-example');
+   // Direct native guide entry from the English landing page. The original guide and every translation remain read-only.
+   const menu=page.getByRole('navigation',{name:'Worked example in your language'});
+   assert.equal(await menu.count(),1);
+   assert.equal(await menu.locator('a').count(),5);
+   assert.equal(await page.locator('a').count(),18);
+   for(const [lang,copy] of Object.entries(translations)){
+    const a=menu.locator('a[hreflang="'+lang+'"]');
+    assert.equal(await a.count(),1);
+    assert.equal(await a.getAttribute('lang'),lang);
+    assert.equal(await a.getAttribute('href'),'./'+file(copy)+'#cost-example');
+    if(lang!=='en') assert.equal(await a.innerText(),copy[1]);
+   }
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth===document.documentElement.clientWidth),true);
+   for(const [lang,copy] of Object.entries(translations)){
+    const a=menu.locator('a[hreflang="'+lang+'"]');
+    await a.press('Enter');
+    await page.waitForURL(guide(copy)+'#cost-example');
+    await page.waitForFunction(()=>document.activeElement?.id==='cost-example');
+    assert.equal(await page.locator('html').getAttribute('lang'),lang);
+    assert.deepEqual(await page.locator('tbody td').allTextContents(),['4','25','100','5','25','125']);
+    assert.equal(await page.locator('form,script,input,select,textarea,button,iframe').count(),0);
+    await page.locator('#return-app').press('Enter');
+    await page.waitForURL(root);
+    assert.equal(await menu.count(),1);
+    console.log(lang+' '+width+' px: direct native landing link, focus and guide return');
+   }
    const readme=fs.readFileSync(path.join(__dirname,'..','README.md'),'utf8');
    assert.match(readme,/read-only planning guide/);
    assert.match(readme,/No calculator, Terraform plan parsing or execution/);
