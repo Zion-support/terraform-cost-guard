@@ -21,7 +21,10 @@
     "Record the assumptions and who will review them. An estimate does not authorize an apply or a purchase.",
     "Read this example in another language",
     "Back to Terraform Cost Guard (English)",
-    "Free online Discovery"
+    "Free online Discovery",
+    "The USD 25 monthly difference would be USD 25 × 12 = USD 300 only if the extra unit runs for 12 full months under the same assumptions. Do not annualize a one-time charge or assume a partial first month is a full month.",
+    "Compare illustrative monthly costs for the same workload",
+    "The separate estimator uses fixed example USD rates and simplified assumptions; it is not a quote, a bill or permission to apply Terraform. No plan data is transferred."
   ],
   "pt-BR": [
     "-pt-br",
@@ -45,7 +48,10 @@
     "Registre as premissas e quem vai revisá-las. Uma estimativa não autoriza uma aplicação do Terraform nem uma compra.",
     "Leia este exemplo em outro idioma",
     "Voltar ao Terraform Cost Guard (em inglês)",
-    "Discovery online gratuito"
+    "Discovery online gratuito",
+    "A diferença mensal de USD 25 seria USD 25 × 12 = USD 300 somente se a unidade adicional fosse usada por 12 meses completos sob as mesmas premissas. Não anualize uma cobrança única nem considere um primeiro mês parcial como mês inteiro.",
+    "Compare custos mensais ilustrativos da mesma carga de trabalho",
+    "O estimador separado usa tarifas ilustrativas fixas em USD e premissas simplificadas; não é cotação, fatura nem autorização para aplicar o Terraform. Nenhum dado do plano é transferido."
   ],
   "es": [
     "-es",
@@ -69,7 +75,10 @@
     "Registre los supuestos y quién los revisará. Una estimación no autoriza la aplicación de Terraform ni una compra.",
     "Lea este ejemplo en otro idioma",
     "Volver a Terraform Cost Guard (en inglés)",
-    "Discovery gratuito en línea"
+    "Discovery gratuito en línea",
+    "La diferencia mensual de 25 USD sería 25 USD × 12 = 300 USD solo si la unidad adicional se utiliza durante 12 meses completos bajo los mismos supuestos. No anualice un cargo único ni trate un primer mes parcial como un mes completo.",
+    "Compare costes mensuales ilustrativos de la misma carga de trabajo",
+    "El estimador independiente usa tarifas ilustrativas fijas en USD y supuestos simplificados; no es una cotización, una factura ni una autorización para aplicar Terraform. No se transfieren datos del plan."
   ],
   "fr": [
     "-fr",
@@ -93,7 +102,10 @@
     "Consignez les hypothèses et désignez la personne qui les vérifiera. Une estimation n’autorise ni l’application du plan Terraform ni un achat.",
     "Lire cet exemple dans une autre langue",
     "Retour à Terraform Cost Guard (en anglais)",
-    "Discovery gratuit en ligne"
+    "Discovery gratuit en ligne",
+    "L’écart mensuel de 25 USD serait de 25 USD × 12 = 300 USD uniquement si l’unité supplémentaire est utilisée pendant 12 mois complets selon les mêmes hypothèses. N’annualisez pas une charge ponctuelle et ne comptez pas un premier mois partiel comme un mois complet.",
+    "Comparez les coûts mensuels illustratifs d’une même charge de travail",
+    "L’estimateur distinct utilise des tarifs illustratifs fixes en USD et des hypothèses simplifiées ; il ne constitue ni un devis, ni une facture, ni une autorisation d’appliquer Terraform. Aucune donnée du plan n’est transférée."
   ],
   "de": [
     "-de",
@@ -117,6 +129,9 @@
     "Halten Sie die Annahmen und die zuständige Person fest. Eine Schätzung erlaubt weder die Ausführung des Terraform-Plans noch einen Kauf.",
     "Dieses Beispiel in einer anderen Sprache lesen",
     "Zurück zu Terraform Cost Guard (auf Englisch)",
-    "Kostenloses Online-Discovery"
+    "Kostenloses Online-Discovery",
+    "Die monatliche Differenz von 25 USD ergäbe 25 USD × 12 = 300 USD nur dann, wenn die zusätzliche Einheit zwölf volle Monate unter denselben Annahmen genutzt wird. Rechnen Sie einmalige Kosten nicht auf ein Jahr hoch und behandeln Sie einen anteiligen ersten Monat nicht als vollen Monat.",
+    "Beispielhafte Monatskosten derselben Arbeitslast vergleichen",
+    "Der separate Kostenschätzer verwendet feste beispielhafte USD-Tarife und vereinfachte Annahmen; er ist weder Angebot noch Rechnung noch Freigabe zur Ausführung von Terraform. Es werden keine Plandaten übertragen."
   ]
 }
